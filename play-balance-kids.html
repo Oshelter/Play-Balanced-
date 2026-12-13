@@ -31,7 +31,7 @@ h2{margin:6px 0 10px;font-size:1.4rem}
 .tile svg{filter:drop-shadow(0 3px 0 rgba(59,46,99,.35))}
 .big.tile small{-webkit-text-stroke:3px #3b2e63;opacity:1}
 .big.tile:active{transform:translateY(5px) scale(.97);box-shadow:inset 0 -10px 0 rgba(59,46,99,.22),inset 0 6px 0 rgba(255,255,255,.5),0 3px 0 color-mix(in srgb,var(--c) 50%,#3b2e63),0 6px 8px rgba(59,46,99,.28)}
-.grid{background:radial-gradient(circle,#5b95bb 0 9px,rgba(0,0,0,0) 10px) 0 0/50px 50px,linear-gradient(#c4e6f8,#9fd2ef);border:4px solid #7fb5d6;border-radius:44px 44px 28px 28px}
+.grid{background:linear-gradient(#142048,#0a1028);border:3px solid #34416a;border-radius:28px}
 .big.tile:active{transform:scale(.94)}
 .big{border:0;border-radius:28px;color:#1d2b53;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:width .5s,height .5s,font-size .5s;box-shadow:0 5px 0 rgba(29,43,83,.18)}
 .big:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
@@ -64,8 +64,8 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-
 .kh{display:flex;align-items:center;justify-content:space-between;width:100%}
 .kb{flex:none;width:52px;height:52px;padding:0;border-radius:50%;border:3px solid #1d2b53;background:#fff;color:#1d2b53;font:600 1.8rem/1 Fredoka,sans-serif;cursor:pointer}
 .kb:active{transform:scale(.94)}
-body.kid{background:radial-gradient(circle,#5b95bb 0 9px,rgba(0,0,0,0) 10px) 0 0/50px 50px,linear-gradient(#c4e6f8,#9fd2ef) fixed;min-height:100vh}
-body.kid .grid{background:none;border:0;box-shadow:none;border-radius:0;height:calc(100vh - 190px)}
+body.kid{--card:#1b2547;--ink:#eef2ff;--mut:#a9b6dd;--line:#34416a;--bg:#141b30;--accent:#6c8cff;color:#eef2ff;background:linear-gradient(#142048,#0a1028 70%,#050816) fixed;min-height:100vh}
+body.kid .grid{background:none;border:0;box-shadow:none;border-radius:0;height:calc(100vh - 280px)}
 body.kid nav{margin-bottom:0}
 .kh{position:relative;align-items:flex-start;height:118px}
 .kb{position:relative;z-index:1;box-shadow:0 4px 0 #1d2b53}
@@ -73,18 +73,30 @@ body.kid nav{margin-bottom:0}
 .kt text{font:600 40px Fredoka,'Trebuchet MS',sans-serif;letter-spacing:1px;text-anchor:middle;stroke-linejoin:round}
 .kt .ts{fill:#1d2b53;stroke:#1d2b53;stroke-width:12;transform:translateY(7px)}
 .kt .tf{fill:#ffd23f;stroke:#1d2b53;stroke-width:8;paint-order:stroke}
+.tb{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;width:84px;height:84px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 6px 0 rgba(29,43,83,.3))}
+.tb:active{transform:translateY(3px)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mic{padding:10px 14px}
+.kb{background:#1e2a55;color:#fff;border:2px solid #4b5fa8;box-shadow:0 4px 0 #0b1026}
+.alist .big{color:#0f1630}
+#sky{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body.kid #sky{display:block}
+.tw{animation:tw 3.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.tw{animation:none}}
 @keyframes rise{0%{bottom:-160px;opacity:1}75%{opacity:1}100%{bottom:70vh;opacity:0}}
 @media (prefers-reduced-motion:reduce){.balloon{bottom:45vh;animation:fade 1.6s forwards}@keyframes fade{0%,70%{opacity:1}100%{opacity:0}}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wc" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14"/></filter></svg>
+<svg id="sky" aria-hidden="true" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"></svg>
 <main>
 <nav id="nav"></nav>
 <div id="v"></div>
 </main>
 <script>
-const T={outdoor:['🌳','Outdoor','#b9f0c1'],creative:['🎨','Creative','#ffb3c1'],reading:['📚','Reading','#d2baff'],building:['🧱','Building','#ffcfa3'],music:['🎵','Music','#fdf0a6'],pretend:['🎭','Pretend','#a9ecec'],learning:['🧩','Learning','#aecbff'],digital:['🎮','Digital','#f2b8f0'],board:['🎲','Board games','#d9f0a3']};
+const T={outdoor:['🌳','Outdoor','#3ddc97'],creative:['🎨','Creative','#ff6f91'],reading:['📚','Reading','#9b8cff'],building:['🧱','Building','#ffa94d'],music:['🎵','Music','#ffd24a'],pretend:['🎭','Pretend','#3cd6e0'],learning:['🧩','Learning','#5b9bff'],digital:['🎮','Digital','#c47bff'],board:['🎲','Board games','#b8e04a']};
 const SK="stroke='#1d2b53' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'";
 const F=(x,y)=>`<circle cx='${x-6}' cy='${y}' r='2.8' fill='#1d2b53'/><circle cx='${x+6}' cy='${y}' r='2.8' fill='#1d2b53'/><path d='M${x-5} ${y+6}q5 5 10 0' fill='none' stroke='#1d2b53' stroke-width='3' stroke-linecap='round'/>`;
 const ICO={
@@ -118,13 +130,28 @@ const pageBase=()=>location.protocol.startsWith('http')&&!/claude/.test(location
 function repUrl(N){const L=S.log.filter(l=>act(l.aid)).slice(-N),ids=[...new Set(L.map(l=>l.aid))],tab=String.fromCharCode(9),ty=[...new Set(S.acts.map(a=>TY.indexOf(a.type).toString(36)))].join('');
 const nm=ids.map(id=>{const a=act(id);return TY.indexOf(a.type).toString(36)+a.name}).join(tab);
 const en=L.map(l=>ids.indexOf(l.aid).toString(36).padStart(2,'0')+Math.floor(l.t/6e4).toString(36).padStart(6,'0')+Math.min(46655,Math.round(((l.end||Date.now())-l.t)/1000)).toString(36).padStart(3,'0')).join('');
-return pageBase()+'#rep-'+enc(S.period+NL+ty+NL+nm+NL+en)}
+return pageBase()+'#rep-'+enc(S.period+NL+ty+NL+nm+NL+en+NL+(S.prize||'').split(NL).join(' '))}
 function repQR(){let N=90,u;do{u=repUrl(N);N-=10}while(u.length>1800&&N>0);let img='';try{const q=qrcode(0,'L');q.addData(u);q.make();img=q.createDataURL(4,4)}catch(e){}
 return `<div class="card"><h2>Show a parent</h2><p>A parent scans this code with their phone camera to see your activity summary.</p>`+(img?`<div style="background:#fff;border-radius:14px;padding:6px;max-width:320px;margin:8px auto"><img alt="QR code with your summary" src="${img}" style="width:100%;display:block;image-rendering:pixelated"></div>`:'<p class="flag">The code could not be drawn.</p>')+`<button class="btn" onclick="go('board')">Done</button></div>`}
-function parseRep(h){const [d,tys,nm,en0]=dec(h).split(NL),en=en0||'',acts=nm.split(String.fromCharCode(9)).map(s=>({type:TY[parseInt(s[0],36)],name:s.slice(1)})),ent=[];for(let i=0;i+11<=en.length;i+=11)ent.push({a:acts[parseInt(en.substr(i,2),36)],t:parseInt(en.substr(i+2,6),36)*6e4,d:parseInt(en.substr(i+8,3),36)});return{ty:[...new Set([...tys].map(c=>TY[parseInt(c,36)]))].filter(Boolean),ent:ent.filter(x=>x.a&&x.a.type)}}
+function parseRep(h){const [d,tys,nm,en0,pz]=dec(h).split(NL),en=en0||'',acts=nm.split(String.fromCharCode(9)).map(s=>({type:TY[parseInt(s[0],36)],name:s.slice(1)})),ent=[];for(let i=0;i+11<=en.length;i+=11)ent.push({a:acts[parseInt(en.substr(i,2),36)],t:parseInt(en.substr(i+2,6),36)*6e4,d:parseInt(en.substr(i+8,3),36)});return{days:d,prize:pz||'',ty:[...new Set([...tys].map(c=>TY[parseInt(c,36)]))].filter(Boolean),ent:ent.filter(x=>x.a&&x.a.type)}}
 function repView(){const R=REP,ty=R.ty,n=ty.length,u={};R.ent.forEach(x=>u[x.a.type]=(u[x.a.type]||0)+Math.max(x.d/60,1));const tot=ty.reduce((s,t)=>s+(u[t]||0),0),sh={};ty.forEach(t=>sh[t]=tot?(u[t]||0)/tot:0);let sc=null;if(tot&&n>1){const d=ty.reduce((s,t)=>s+Math.abs(sh[t]-1/n),0)/2;sc=Math.round(100*(1-d/(1-1/n)))}
 const rows=R.ent.map((x,i,a)=>{const f=[];if(i>=2&&a[i-1].a===x.a&&a[i-2].a===x.a)f.push('Repeated 3 times');if(x.d<10)f.push('Quick switch');return{x,f}}),dom=ty.filter(t=>n>1&&sh[t]>.5).map(t=>T[t][1]),fl=rows.filter(r=>r.f.length).length+dom.length;
-return `<div class="card"><h2>Child report</h2>`+(sc===null?'<p class="mut">Not enough activity in this report yet.</p>':`<div class="score">${sc}%</div><div class="bar"><i style="width:${sc}%;background:${sc>=85?'var(--ok)':'var(--warn)'}"></i><b style="left:85%"></b></div><p>${sc>=85?'On track for the prize.':'Below the 85% goal so far.'}</p>`)+`<p class="mut">Covers the latest ${R.ent.length} picks from the child's device.</p></div><div class="card"><b>Time share by type</b>`+ty.map(t=>`<div class="mut">${T[t][0]} ${T[t][1]}: ${Math.round(sh[t]*100)}% (equal split is ${Math.round(100/n)}%)</div><div class="bar"><i style="width:${Math.round(sh[t]*100)}%;background:${T[t][2]}"></i></div>`).join('')+`</div><div class="card"><b>Alerts: ${fl}</b>${dom.length?`<p class="flag">${dom.join(', ')} takes more than half of the time.</p>`:''}<div class="wrap"><table><tr><th>When</th><th>Activity</th><th>Time</th><th>Flag</th></tr>`+(rows.slice().reverse().map(r=>`<tr><td>${new Date(r.x.t).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td>${T[r.x.a.type][0]} ${e(r.x.a.name)}</td><td>${r.x.d<60?r.x.d+' s':Math.round(r.x.d/60)+' min'}</td><td class="flag">${r.f.join(', ')}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">No picks in this report.</td></tr>')+'</table></div></div>'}
+return `<div class="card"><h2>Child report</h2>`+(sc===null?'<p class="mut">Not enough activity in this report yet.</p>':`<div class="score">${sc}%</div><div class="bar"><i style="width:${sc}%;background:${sc>=85?'var(--ok)':'var(--warn)'}"></i><b style="left:85%"></b></div><p>${sc>=85?'On track for the prize.':'Below the 85% goal so far.'}</p>`)+`${R.prize?'<p>🎁 Prize: <b>'+e(R.prize)+'</b> over '+R.days+' days</p>':''}<p class="mut">Covers the latest ${R.ent.length} picks from the child's device.</p></div><div class="card"><b>Time share by type</b>`+ty.map(t=>`<div class="mut">${T[t][0]} ${T[t][1]}: ${Math.round(sh[t]*100)}% (equal split is ${Math.round(100/n)}%)</div><div class="bar"><i style="width:${Math.round(sh[t]*100)}%;background:${T[t][2]}"></i></div>`).join('')+`</div><div class="card"><b>Alerts: ${fl}</b>${dom.length?`<p class="flag">${dom.join(', ')} takes more than half of the time.</p>`:''}<div class="wrap"><table><tr><th>When</th><th>Activity</th><th>Time</th><th>Flag</th></tr>`+(rows.slice().reverse().map(r=>`<tr><td>${new Date(r.x.t).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td>${T[r.x.a.type][0]} ${e(r.x.a.name)}</td><td>${r.x.d<60?r.x.d+' s':Math.round(r.x.d/60)+' min'}</td><td class="flag">${r.f.join(', ')}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">No picks in this report.</td></tr>')+'</table></div></div>'}
+const CHEST=`<svg viewBox='0 0 64 64' width='84' height='84' aria-hidden='true'><rect x='8' y='30' width='48' height='26' rx='5' fill='#c98a4b' ${SK}/><path d='M8 32V24Q8 8 32 8Q56 8 56 24V32Z' fill='#e0a45e' ${SK}/><path d='M19 10V32M45 10V32' fill='none' ${SK}/><rect x='25' y='28' width='14' height='14' rx='3' fill='#ffd23f' ${SK}/><circle cx='32' cy='34' r='2.2' fill='#1d2b53'/></svg>`;
+let TB=false,TF=7;
+function treasure(){return `<button class="tb" aria-label="Treasure box" onclick="openTB()">${CHEST}</button>`+(TB?tbModal():'')}
+function tbModal(){const sp=!!(window.SpeechRecognition||window.webkitSpeechRecognition);return `<div class="ov" onclick="if(event.target===this){closeTB()}"><div class="dlg" role="dialog" aria-modal="true" aria-label="Treasure box"><div class="dh"><h2>Treasure box</h2><button class="btn alt" onclick="closeTB()">Close</button></div><label for="tp">What is the prize?</label><div style="display:flex;gap:8px;align-items:center"><input id="tp" value="${e(S.prize||'')}" placeholder="Say it or type it" autocomplete="off" style="margin:6px 0">${sp?'<button class="btn mic" aria-label="Speak the prize" onclick="listen()">🎤</button>':''}</div><p class="mut" id="tv">${sp?'Tap the microphone and say the prize.':'Type the prize.'}</p><label>How long to earn it?</label><div class="chips">${[[3,'3 days'],[7,'1 week'],[30,'1 month']].map(o=>`<button class="chip tfc ${TF===o[0]?'on':''}" data-d="${o[0]}" onclick="setTF(${o[0]})">${o[1]}</button>`).join('')}</div><button class="btn" onclick="savePrize()">Save the prize</button></div></div>`}
+function openTB(){TB=true;TF=[3,7,30].includes(S.period)?S.period:7;render()}
+function closeTB(){TB=false;render()}
+function setTF(d){TF=d;document.querySelectorAll('.tfc').forEach(b=>b.classList.toggle('on',+b.dataset.d===d))}
+function savePrize(){const t=document.getElementById('tp').value.trim();if(!t){document.getElementById('tv').textContent='Add a prize first.';return}S.prize=t;S.period=TF;S.pstart=Date.now();save();TB=false;render()}
+function listen(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,m=document.getElementById('tv');try{const r=new R();r.lang=navigator.language||'en-US';r.onresult=ev=>{document.getElementById('tp').value=ev.results[0][0].transcript;m.textContent='Got it. You can edit it.'};r.onerror=()=>{m.textContent='Could not hear you. Type the prize instead.'};m.textContent='Listening...';r.start()}catch(x){m.textContent='Voice is not available. Type the prize.'}}
+function sky(){const el=document.getElementById('sky');if(!el)return;let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};let o='';
+for(let i=0;i<130;i++){const x=(rnd()*400).toFixed(1),y=(rnd()*800).toFixed(1),r=(.4+rnd()*1.1).toFixed(2),op=(.3+rnd()*.7).toFixed(2),tw=i%4?'':` class='tw' style='animation-delay:-${(rnd()*3).toFixed(1)}s'`;o+=`<circle cx='${x}' cy='${y}' r='${r}' fill='#fff' opacity='${op}'${tw}/>`}
+const C=[[[80,140],[120,150],[160,170],[205,185],[215,225],[163,215],[160,170]],[[230,60],[258,88],[285,66],[312,96],[338,72]],[[330,200],[322,225],[310,250],[296,268],[290,300],[318,310],[322,278],[296,268]],[[70,470],[90,520],[80,590]],[[150,480],[130,530],[140,600]],[[70,470],[150,480]],[[90,520],[110,525],[130,530]]];
+C.forEach(c=>{o+=`<polyline points='${c.map(p=>p.join(',')).join(' ')}' fill='none' stroke='#b9ccff' stroke-opacity='.4' stroke-width='.8'/>`;c.forEach(p=>{o+=`<circle cx='${p[0]}' cy='${p[1]}' r='6' fill='#9db6ff' opacity='.14'/><circle cx='${p[0]}' cy='${p[1]}' r='2' fill='#fff'/>`})});
+o+=`<circle cx='330' cy='200' r='9' fill='#cfe0ff' opacity='.25'/><circle cx='330' cy='200' r='3.2' fill='#fff'/><circle cx='70' cy='470' r='3' fill='#ffb27a'/><circle cx='140' cy='600' r='3' fill='#a8c8ff'/>`;el.innerHTML=o}
+sky();
 function help(){return `<div class="card"><h2>How it works</h2><p>Tap a bubble to see its activities. Pick one to start playing.</p><p>A bubble gets smaller when you pick it a lot, and the others grow. This shows what you play most.</p><p>Tap + to add your own activity.</p><p>A parent can scan a summary of your activity from this app.</p><button class="btn alt" style="margin-right:8px" onclick="go('rep')">Show a parent</button><button class="btn" onclick="go('board')">Got it</button></div>`}
 let view='board',open=null,qi=0,picks=[];
 const save=()=>{try{localStorage.setItem(KID?'pbk':'pb',JSON.stringify(S))}catch(e){}};
@@ -156,7 +183,7 @@ function quick(i){const p=picks[i];addAct(p[0],p[1]);picks.splice(i,1);render()}
 function render(){if(REP){document.getElementById('nav').innerHTML='<button class="on" onclick="REP=null;render()">Close report</button>';document.getElementById('v').innerHTML=repView();return}
  document.getElementById('nav').innerHTML=[['board','🏠 Board'],['add','➕ Add'],['parent','👪 Parent']].map(x=>`<button class="${view===x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');
  const v=document.getElementById('v');if(KID){document.body.classList.add('kid');document.getElementById('nav').innerHTML=kidNav()}
- if(view==='board'){v.innerHTML=board();layout()}else if(view==='add'){v.innerHTML=addView();hint()}else if(view==='help')v.innerHTML=help();else if(view==='rep')v.innerHTML=repQR();else v.innerHTML=parent();
+ if(view==='board'){v.innerHTML=board()+treasure();layout()}else if(view==='add'){v.innerHTML=addView();hint()}else if(view==='help')v.innerHTML=help();else if(view==='rep')v.innerHTML=repQR();else v.innerHTML=parent();
 }
 function board(){
  const st=stats();let h='';
@@ -184,7 +211,7 @@ function parent(){
  const sc=st.score;let h=childCard()+`<div class="card"><h2>Balance score</h2>`;
  h+=sc===null?'<p class="mut">Not enough play yet. At least two types and one pick are needed.</p>':`<div class="score">${sc}%</div><div class="bar"><i style="width:${sc}%;background:${sc>=85?'var(--ok)':'var(--warn)'}"></i><b style="left:85%"></b></div><p>${sc>=85?'On track for the prize.':'Below the 85% goal so far.'} The line marks 85%.</p>`;
  h+=`<p class="mut">The score counts time played, and each pick counts as at least 1 minute for testing. Bubble sizes change with every pick.</p></div>`;
- h+=`<div class="card"><label for="pp">Period</label><select id="pp" onchange="S.period=+this.value;save();render()">${[[7,'1 week'],[14,'2 weeks'],[28,'4 weeks']].map(o=>`<option value="${o[0]}" ${S.period===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><label for="pz">Prize agreed with your child</label><input id="pz" value="${e(S.prize)}" placeholder="For example: Trip to the ice cream shop" onchange="S.prize=this.value;save()"></div>`;
+ h+=`<div class="card"><label for="pp">Period</label><select id="pp" onchange="S.period=+this.value;save();render()">${[[3,'3 days'],[7,'1 week'],[30,'1 month']].map(o=>`<option value="${o[0]}" ${S.period===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><label for="pz">Prize agreed with your child</label><input id="pz" value="${e(S.prize)}" placeholder="For example: Trip to the ice cream shop" onchange="S.prize=this.value;save()"></div>`;
  h+='<div class="card"><b>Time share by type</b>'+(st.ty.length?st.ty.map(t=>`<div class="mut">${T[t][0]} ${T[t][1]}: ${Math.round(st.sh[t]*100)}% (equal split is ${Math.round(100/st.n)}%)</div><div class="bar"><i style="width:${Math.round(st.sh[t]*100)}%;background:${T[t][2]}"></i></div>`).join(''):'<p class="mut">No activities yet.</p>')+'</div>';
  const fl=rows.filter(r=>r.f.length).length+dom.length;
  h+=`<div class="card"><b>Alerts: ${fl}</b>${dom.length?`<p class="flag">${dom.join(', ')} takes more than half of the time.</p>`:''}<div class="wrap"><table><tr><th>When</th><th>Activity</th><th>Time</th><th>Flag</th></tr>${rows.slice(-40).reverse().map(r=>`<tr><td>${new Date(r.l.t).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td>${T[act(r.l.aid).type][0]} ${e(act(r.l.aid).name)}</td><td>${r.l.end?fmtD(r.l):'running'}</td><td class="flag">${r.f.join(', ')}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">No choices yet.</td></tr>'}</table></div></div>`;
@@ -195,7 +222,7 @@ function resetScore(b){if(!armS){armS=true;b.textContent='Tap again to reset the
 function resetAll(){if(!armed){armed=true;document.querySelector('#v .btn.alt:last-child').textContent='Tap again to erase everything';return}S=def();armed=false;save();picks=[];qi=0;render()}
 render();
 addEventListener('resize',()=>layout());
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&open){open=null;render()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(TB){TB=false;render()}else if(open){open=null;render()}}});
 </script>
 </body>
 </html>
